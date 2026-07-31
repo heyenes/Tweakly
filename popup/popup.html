@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Tweakly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="../icons/icon128.png" alt="Tweakly Logo" style="width: 32px; height: 32px; border-radius: 6px; object-fit: contain;">
+        <div class="header-title" style="font-size: 16px;">Tweakly</div>
+      </div>
+      <div class="header-version">v1.0</div>
+    </header>
+
+    <div class="divider"></div>
+    
+    <!-- Kategori (Tab) Menüsü -->
+    <div class="segmented-control">
+      <button class="segment-btn active" data-target="tab-tools">Araçlar</button>
+      <button class="segment-btn" data-target="tab-templates">Şablonlar</button>
+      <button class="segment-btn" data-target="tab-settings">Ayarlar</button>
+    </div>
+
+    <main class="main-content">
+      
+      <!-- ARAÇLAR KATEGORİSİ -->
+      <div id="tab-tools" class="tab-content active">
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Aktif Özellikler</h2>
+          </div>
+          <div class="list-group">
+            <div class="list-item" style="border-bottom: 1px solid var(--border);">
+              <span class="item-label">Günlük Seriyi Gizle</span>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-streak">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="list-item">
+              <div style="display: flex; flex-direction: column;">
+                <span class="item-label">Odak Modu (Zen Mode)</span>
+                <span style="font-size: 10px; color: var(--text-secondary);">Gereksiz yan blokları ve imzaları gizler</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-focus">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="list-item">
+              <div style="display: flex; flex-direction: column;">
+                <span class="item-label">Sonsuz Kaydırma</span>
+                <span style="font-size: 10px; color: var(--text-secondary);">Sonraki sayfaları otomatik yükler</span>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" id="toggle-infinite-scroll">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Gürültü Engelleyici</h2>
+            <span class="badge" id="noise-count">0</span>
+          </div>
+          <div class="list-item-stacked">
+            <div class="input-group">
+              <input type="text" id="noise-input" placeholder="Kelime ekle (örn: yardım)" class="input" spellcheck="false" autocomplete="off">
+              <button id="add-noise-btn" class="btn">Ekle</button>
+            </div>
+            <div id="noise-list" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px;">
+               <!-- Kelimeler JS ile buraya eklenecek -->
+            </div>
+            <span id="noise-status-msg" class="status-msg" style="text-align: center; margin-top: 4px;"></span>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Çekiliş Sistemi</h2>
+          </div>
+          <div class="list-item-stacked">
+            <div class="input-group">
+              <div style="flex: 1;">
+                <span class="item-label" style="font-size: 11px; display: block; margin-bottom: 4px;">Kazanan Sayısı</span>
+                <input type="number" id="ga-winners" value="1" min="1" class="input" style="text-align: center;">
+              </div>
+              <div style="flex: 1;">
+                <span class="item-label" style="font-size: 11px; display: block; margin-bottom: 4px;">Yedek Sayısı</span>
+                <input type="number" id="ga-backups" value="0" min="0" class="input" style="text-align: center;">
+              </div>
+            </div>
+            <div class="input-group-vertical">
+              <span class="item-label" style="font-size: 11px;">Katılım Kelimesi (Boşsa herkes)</span>
+              <input type="text" id="ga-keywords" placeholder="örn: katılıyorum" class="input" spellcheck="false" autocomplete="off">
+              <button id="start-giveaway-btn" class="btn" style="background-color: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; margin-top: 4px;">Konuda Çekilişi Başlat</button>
+            </div>
+            <span id="ga-status-msg" class="status-msg" style="text-align: center; margin-top: 4px;"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- ŞABLONLAR KATEGORİSİ -->
+      <div id="tab-templates" class="tab-content">
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Hazır Cevaplar</h2>
+            <span class="badge" id="qr-count">0</span>
+          </div>
+
+          <div class="list-item-stacked">
+            <div class="input-group-vertical">
+              <input type="text" id="qr-title" placeholder="Başlık (örn: Teşekkür)" class="input" spellcheck="false" autocomplete="off">
+              <textarea id="qr-content" placeholder="İçerik..." class="input textarea" spellcheck="false"></textarea>
+              <button id="add-qr-btn" class="btn">Yeni Ekle</button>
+            </div>
+          </div>
+
+          <div class="qr-list" id="qr-list">
+             <!-- JS will populate -->
+          </div>
+        </section>
+      </div>
+
+      <!-- AYARLAR KATEGORİSİ -->
+      <div id="tab-settings" class="tab-content">
+        <section class="section">
+          <div class="section-header">
+             <h2 class="section-title">Görünüm</h2>
+          </div>
+          <div class="list-item">
+            <span class="item-label">Tema</span>
+            <select id="theme-select" class="input" style="width: auto; cursor: pointer;">
+              <option value="auto">Otomatik</option>
+              <option value="dark">Koyu Tema</option>
+              <option value="light">Açık Tema</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-header">
+             <h2 class="section-title">Entegrasyonlar</h2>
+          </div>
+          <div class="list-item-stacked">
+            <div class="item-header">
+              <span class="item-label">Gemini API Anahtarı</span>
+              <span id="api-save-status" class="status-msg"></span>
+            </div>
+            <div class="input-group">
+              <input type="password" id="api-key" placeholder="AIzaSy..." class="input" spellcheck="false" autocomplete="off">
+              <button id="save-api-key" class="btn">Kaydet</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      
+    </main>
+    
+    <footer class="footer">
+      <span>Techolay için 💙 ile tasarlandı</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

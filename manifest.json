@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Tweakly",
+  "version": "1.0.0",
+  "description": "Techolay Sosyal forumunu kişiselleştiren, ek özellikler sunan açık kaynaklı eklenti.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.techolay.net/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "icons": {
+    "16": "icons/icon128.png",
+    "48": "icons/icon128.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Tweakly Ayarları",
+    "default_icon": {
+      "16": "icons/icon128.png",
+      "48": "icons/icon128.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.techolay.net/*",
+        "*://techolay.net/*"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
