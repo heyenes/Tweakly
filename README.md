@@ -26,3 +26,5 @@ Tweakly, **XenForo'nun arayüz yapısını** kullanır. Yeni bileşenler forumun
 MIT License
 
 > Tweakly, Techolay'ın resmi bir ürünü değildir ve Techolay ile herhangi bir resmi bağlantısı bulunmamaktadır.
+
+Techolay için 💙 ile tasarlandı
