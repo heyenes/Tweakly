@@ -12,3 +12,7 @@ Tweakly projesine katkıda bulunmak istediğiniz için teşekkürler!
 ## Hata Bildirimi ve Öneriler
 
 Bir hata ile karşılaşırsanız veya yeni özellik öneriniz varsa **Issues** ya da **Discussions** bölümünden paylaşabilirsiniz.
+
+## Commit Kuralları
+
+Değişikliklerinizin kolayca anlaşılabilmesi için kısa ve açıklayıcı commit mesajları kullanmaya özen gösterin.
