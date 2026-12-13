@@ -21,6 +21,10 @@ Tweakly; yapay zekâ araçları, odak modu, sonsuz kaydırma, içerik filtreleme
 
 Tweakly, **XenForo'nun arayüz yapısını** kullanır. Yeni bileşenler forumun mevcut stiline uyum sağlayacak şekilde tasarlanmıştır.
 
+### Katkıda Bulunma
+
+Projeye katkıda bulunmak için [CONTRIBUTING.md](CONTRIBUTING.md) rehberini inceleyebilirsiniz.
+
 ### Lisans
 
 MIT License
